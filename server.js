@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 
 const dev = process.env.NODE_ENV !== 'production';
 const hostname = 'localhost';
-const port = 3000;
+const port = 3009;
 
 const app = next({ dev, hostname, port });
 const handle = app.getRequestHandler();
@@ -20,7 +20,13 @@ app.prepare().then(async () => {
     await handle(req, res, parsedUrl);
   });
 
-  const io = new Server(httpServer);
+  const io = new Server(httpServer, {
+    cors: {
+      origin: '*',
+      methods: ['GET', 'POST'],
+      credentials: true
+    }
+  });
 
   // Launch browser once
   browser = await chromium.launch({ headless: true });

@@ -14,7 +14,10 @@ export default function BrowserView({ url }: BrowserViewProps) {
   const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const socket = io();
+    const socket = io('https://6s3wlxz9-3009.inc1.devtunnels.ms', {
+      transports: ['websocket', 'polling'],
+      withCredentials: true
+    });
     socketRef.current = socket;
 
     socket.on('connect', () => {
